@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cynthia Chung | Multimedia designer: branding, illustration, web and motion</title>
+<meta name="description" content="Cynthia Chung is a multimedia designer in Adelaide working across branding, illustration, web design, typography and motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{--bg:#F4F1EA;--paper:#FBFAF6;--ink:#141414;--mute:#66625B;--line:#DCD6CB;--acc:#2F4BFF;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif;--pad:clamp(20px,4.5vw,64px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#prog{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.sc{border-color:var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{font-weight:600;text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--mute);font-weight:400}
+nav{display:flex;gap:clamp(14px,2.4vw,32px);font-size:15px}
+nav a{text-decoration:none;position:relative;padding:4px 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.6,0,.2,1)}
+nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.clock{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#1FA45B;box-shadow:0 0 0 0 rgba(31,164,91,.5);animation:ping 2.2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(31,164,91,0)}100%{box-shadow:0 0 0 0 rgba(31,164,91,0)}}
+@media(max-width:820px){.clock{display:none}}
+@media(max-width:560px){.logo span{display:none}}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(36px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.eyebrow{font-size:14px;color:var(--mute);margin:0 0 22px;display:flex;align-items:center;gap:10px}
+h1{font-size:clamp(2.6rem,6.2vw,5.6rem);line-height:.98;letter-spacing:-.035em;font-weight:500;margin:0}
+h1 .rot{display:inline-block;color:var(--acc);min-width:4ch}
+h1 .rot em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.lead{font-size:clamp(1.05rem,1.4vw,1.2rem);color:#2b2a27;max-width:44ch;margin:28px 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--ink);cursor:pointer;font-family:inherit;transition:background .25s,color .25s,transform .25s}
+.btn:hover{background:var(--acc);border-color:var(--acc)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn svg{width:16px;height:16px;transition:transform .3s}
+.btn:hover svg{transform:translateX(3px)}
+
+/* sticker playground */
+.play{position:relative;height:clamp(380px,42vw,540px);border-radius:28px;background:var(--paper);border:1px solid var(--line);overflow:hidden;touch-action:none}
+.play::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px;opacity:.7}
+.stk{position:absolute;cursor:grab;user-select:none;-webkit-user-select:none;transition:box-shadow .25s,scale .25s;will-change:transform;border-radius:14px}
+.stk img{pointer-events:none;border-radius:14px;-webkit-user-drag:none}
+.stk.card img{box-shadow:0 10px 26px -12px rgba(20,20,20,.45);border:6px solid #fff}
+.stk.free img{filter:drop-shadow(0 12px 18px rgba(20,20,20,.22));border-radius:0}
+.stk.drag{cursor:grabbing;scale:1.05}
+.stk.drag.card img{box-shadow:0 26px 40px -16px rgba(20,20,20,.5)}
+.hint{position:absolute;left:18px;bottom:16px;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px;pointer-events:none;z-index:1}
+.hint svg{width:16px;height:16px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.play{height:420px}}
+
+/* marquee */
+.mq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg)}
+.mq-in{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq:hover .mq-in{animation-play-state:paused}
+.mq span{font-size:clamp(1.3rem,2.4vw,2rem);letter-spacing:-.02em;padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
+.mq span::after{content:"✳";color:var(--acc);font-size:.7em}
+.mq span:nth-child(even){font-family:var(--serif);font-style:italic}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* section heads */
+section{padding:clamp(72px,10vw,140px) 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+h2{font-size:clamp(2.2rem,5vw,4.2rem);line-height:1;letter-spacing:-.03em;font-weight:500;margin:0}
+.kick{font-size:14px;color:var(--mute);margin:0}
+
+/* work index */
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.idx a{display:grid;grid-template-columns:56px minmax(0,1fr) auto 28px;align-items:center;gap:16px;padding:clamp(16px,2.2vw,26px) 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
+.idx .n{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.idx .t{font-size:clamp(1.4rem,3.2vw,2.6rem);letter-spacing:-.025em;line-height:1.05;transition:transform .45s cubic-bezier(.2,.8,.2,1),color .3s}
+.idx .d{font-size:14px;color:var(--mute);text-align:right}
+.idx .ar{width:22px;height:22px;transition:transform .35s;justify-self:end}
+.idx a:hover .t{transform:translateX(14px);color:var(--acc)}
+.idx a:hover .ar{transform:rotate(-45deg)}
+.pvw{position:fixed;left:0;top:0;width:260px;aspect-ratio:3/4;border-radius:14px;overflow:hidden;pointer-events:none;z-index:15;opacity:0;scale:.85;transition:opacity .25s,scale .3s;box-shadow:0 30px 60px -20px rgba(20,20,20,.45)}
+.pvw.on{opacity:1;scale:1}
+.pvw img{width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){.idx a{grid-template-columns:36px minmax(0,1fr) 22px}.idx .d{display:none}}
+@media(hover:none){.pvw{display:none}}
+
+/* case studies */
+.case{border-top:1px solid var(--line)}
+.ch{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:baseline;margin-bottom:clamp(28px,4vw,52px)}
+.ch .n{font-size:14px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:var(--paper)}
+.cb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ct{position:sticky;top:100px}
+.ct p{margin:0 0 16px;max-width:52ch}
+.ct .big{font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.45;letter-spacing:-.01em;color:var(--ink)}
+dl{margin:28px 0 0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 18px;font-size:15px;border-top:1px solid var(--line);padding-top:18px}
+dt{color:var(--mute)}
+dd{margin:0}
+.lk{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.lk:hover{color:var(--acc)}
+.cm{display:grid;gap:16px}
+.cm .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+figure{margin:0}
+.ph{border-radius:18px;overflow:hidden;background:var(--paper);border:1px solid var(--line);position:relative}
+.ph img,.ph video{width:100%;height:auto}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.zm{cursor:zoom-in}
+.zm img,.zm video{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.zm:hover img,.zm:hover video{transform:scale(1.025)}
+@media(max-width:900px){.cb{grid-template-columns:1fr}.ct{position:static}.ch{grid-template-columns:40px minmax(0,1fr)}.tags{grid-column:2;justify-content:flex-start}}
+
+/* drag strip */
+.strip-h{display:flex;justify-content:space-between;align-items:center;margin:clamp(40px,6vw,72px) 0 14px;gap:12px}
+.strip-h h3{font-size:clamp(1.2rem,2vw,1.6rem);font-weight:500;letter-spacing:-.02em;margin:0}
+.strip-ctl{display:flex;gap:8px}
+.strip-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:transparent;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.strip-ctl button:hover{background:var(--ink);color:var(--paper)}
+.strip-ctl svg{width:18px;height:18px}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 18px;margin:0 calc(var(--pad)*-1);cursor:grab;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip.drag{cursor:grabbing;scroll-snap-type:none}
+.strip figure{flex:0 0 clamp(220px,24vw,300px);scroll-snap-align:start}
+.strip .ph{aspect-ratio:3/4}
+.strip .ph img{height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.sw-hero{background:#FBF3E2;border-radius:18px;border:1px solid var(--line);padding:clamp(24px,4vw,48px);display:grid;place-items:center}
+.sw-hero img{max-height:150px;width:auto}
+
+/* compare slider */
+.cmp{position:relative;aspect-ratio:800/1128;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;user-select:none;touch-action:pan-y;--p:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .top{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;transform:translateX(-1px);box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.cmp .knob{position:absolute;top:50%;left:var(--p);width:48px;height:48px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:ew-resize}
+.cmp .knob svg{width:22px;height:22px}
+.cmp .lab{position:absolute;top:14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(20,20,20,.75);color:#fff;padding:4px 10px;border-radius:99px}
+.cmp .l1{left:14px}.cmp .l2{right:14px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+
+/* browser frame */
+.bw{border-radius:16px;overflow:hidden;border:1px solid var(--ink);background:#fff}
+.bw .bar{height:34px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;padding:0 14px;background:var(--paper)}
+.bw .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bw .bar span{margin-left:10px;font-size:12px;color:var(--mute)}
+.bw .view{aspect-ratio:16/10;overflow:hidden}
+.bw .view img{width:100%;height:100%;object-fit:cover;object-position:50% 0;animation:pv 40s ease-in-out infinite}
+.bw:hover .view img{animation-play-state:paused}
+@keyframes pv{0%,8%{object-position:50% 0}46%,58%{object-position:50% 100%}96%,100%{object-position:50% 0}}
+
+/* motion */
+.dark{background:var(--ink);color:var(--paper)}
+.dark .case{border-color:#333}
+.dark .tag{background:transparent;border-color:#3a3a3a;color:#ddd}
+.dark .kick,.dark .ch .n,.dark figcaption,.dark dt{color:#9b978f}
+.dark dl{border-color:#333}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.reels .ph{aspect-ratio:9/16;border-color:#2a2a2a;background:#000}
+.reels .ph video{height:100%;object-fit:cover}
+@media(max-width:760px){.reels{grid-template-columns:1fr 1fr}.reels figure:last-child{grid-column:span 2}.reels figure:last-child .ph{aspect-ratio:16/10}}
+
+/* 3D grid */
+.g3{columns:3 260px;column-gap:16px}
+.g3 figure{break-inside:avoid;margin-bottom:16px}
+.g3 .ph video,.g3 .ph img{width:100%}
+@media(max-width:600px){.g3{columns:2;column-gap:10px}.g3 figure{margin-bottom:10px}}
+
+/* about */
+.ab{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.portrait{border-radius:200px 200px 22px 22px;overflow:hidden;aspect-ratio:4/5;max-width:380px}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.ab .big{font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.3;letter-spacing:-.02em;margin:0 0 28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 26px;padding:0}
+.chips li{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;background:var(--paper);transition:background .2s,color .2s,border-color .2s}
+.chips li:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ab h3{font-size:14px;font-weight:500;color:var(--mute);margin:0 0 12px;letter-spacing:.02em}
+@media(max-width:820px){.ab{grid-template-columns:1fr}}
+
+/* contact */
+.ct2{padding-bottom:clamp(40px,6vw,80px)}
+.mail{display:block;font-size:clamp(2rem,7.5vw,6.5rem);line-height:1;letter-spacing:-.04em;font-weight:500;text-decoration:none;word-break:break-all;margin:18px 0 30px;transition:color .3s}
+.mail:hover{color:var(--acc)}
+.mail em{font-family:var(--serif);font-style:italic;font-weight:400}
+.crow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.toast{font-size:14px;color:var(--acc);opacity:0;transition:opacity .3s}
+.toast.on{opacity:1}
+footer{border-top:1px solid var(--line);padding:22px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);max-height:92vh;overflow:visible}
+dialog::backdrop{background:rgba(15,15,15,.88);backdrop-filter:blur(4px)}
+dialog img,dialog video{max-height:82vh;max-width:100%;margin:0 auto;border-radius:12px}
+dialog .cap{color:#eee;font-size:14px;text-align:center;margin-top:12px}
+dialog .x{position:fixed;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:grid;place-items:center}
+dialog .x svg{width:20px;height:20px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.mq-in,.bw .view img,.dot{animation:none}.idx .t,.zm img,.zm video{transition:none}}
+</style>
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+<header id="hd"><div class="wrap">
+<a class="logo" href="#top">Cynthia Chung <span>/ Multimedia designer</span></a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="clock"><span class="dot" aria-hidden="true"></span><span>Adelaide <span id="clk">--:--</span></span></div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<div>
+<p class="eyebrow"><span class="dot" aria-hidden="true"></span>Open to design roles in Adelaide</p>
+<h1>I design <span class="rot" aria-hidden="true"><em id="rot">brands</em></span><span class="sr">brands, posters, websites and motion</span> that people look at twice.</h1>
+<p class="lead">I'm Cynthia Chung, a multimedia designer working across branding, illustration, web and motion. I came to design from journalism and copywriting, so I write the words as well as make the visuals.</p>
+<div class="btns"><a class="btn" href="#work">See selected work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="#contact">Get in touch</a></div>
+</div>
+<div class="play" id="play" aria-label="A playful board of work samples you can drag around">
+<div class="stk free" style="left:6%;top:8%;width:30%" data-r="-6"><img src="saint-walnut/koala.png" alt="Saint Walnut koala mascot"></div>
+<div class="stk card" style="left:40%;top:6%;width:27%" data-r="5"><img src="assets/a04-5eafa5e8.jpg" alt="AeroPress Championship poster"></div>
+<div class="stk card" style="left:70%;top:16%;width:24%" data-r="-4"><img src="assets/a33-0c1702fe.jpg" alt="Tulip typography animation still"></div>
+<div class="stk card" style="left:10%;top:52%;width:28%" data-r="7"><img src="saint-walnut/post3-halo.jpg" alt="Saint Walnut brand voice post"></div>
+<div class="stk card" style="left:44%;top:50%;width:30%" data-r="-3"><img src="assets/a11-fbee0b17.jpg" alt="Ordi banker mascot"></div>
+<p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 0 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V12M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4.3 15a1.6 1.6 0 0 1 2.6-1.9L8 14.5"/></svg>Drag things around</p>
+</div>
+</div></section>
+
+<div class="mq" aria-hidden="true"><div class="mq-in" id="mq"><span>Brand identity</span><span>Illustration</span><span>Web design</span><span>Typography in motion</span><span>Packaging</span><span>Social content</span><span>Copywriting</span><span>Character design</span></div></div>
+
+<section id="work"><div class="wrap">
+<div class="sh rv"><h2>Selected <em class="s">work</em></h2><p class="kick">Hover to preview · click to read</p></div>
+<ul class="idx rv" id="idx">
+<li><a href="#saint-walnut" data-img="saint-walnut/post2-product.jpg"><span class="n">01</span><span class="t">Saint Walnut</span><span class="d">Brand identity · Social</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="#aeropress" data-img="assets/a04-5eafa5e8.jpg"><span class="n">02</span><span class="t">AeroPress Championship</span><span class="d">Poster · Illustration</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="#seaford" data-img="assets/a00-320909ae.jpg"><span class="n">03</span><span class="t">Seaford Physio &amp; Pilates</span><span class="d">Website design</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="#ordi" data-img="assets/a11-fbee0b17.jpg"><span class="n">04</span><span class="t">Ordi</span><span class="d">Mascot · UI/UX</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="#motion" data-img="assets/a31-1cd33215.jpg"><span class="n">05</span><span class="t">Typography in motion</span><span class="d">Kinetic type</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="#tulip" data-img="assets/a06-8d807521.jpg"><span class="n">06</span><span class="t">Tulip Coffee Academy</span><span class="d">Content · Video</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="#threed" data-img="assets/a19-ab571f23.jpg"><span class="n">07</span><span class="t">3D &amp; characters</span><span class="d">Side practice</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+</ul>
+</div></section>
+<div class="pvw" id="pvw" aria-hidden="true"><img id="pvwi" alt=""></div>
+
+<!-- 01 Saint Walnut -->
+<section class="case" id="saint-walnut"><div class="wrap">
+<div class="ch rv"><span class="n">01</span><h2>Saint <em class="s">Walnut</em></h2><div class="tags"><span class="tag">Brand identity</span><span class="tag">Packaging</span><span class="tag">Social</span><span class="tag">Motion</span></div></div>
+<div class="cb">
+<div class="ct rv">
+<p class="big">A brand for golden, crunchy honeyed walnuts made with Australian honey. The koala says Australia, the halo says Saint, and the walnut it hugs says what's inside.</p>
+<p>The mark started as my hand-drawn sketch. I explored a walnut-shaped nose, then a flat koala holding its walnut, before landing on a soft 3D finish that gives the character warmth. A bright halo yellow and a calm, widely spaced serif keep it feeling like a premium gift, not a children's snack.</p>
+<dl><dt>Scope</dt><dd>Logo and lockups, palette, typography, packaging, brand pattern, Instagram launch and a 15-slide process carousel</dd><dt>Tools</dt><dd>Illustrator, Figma</dd></dl>
+</div>
+<div class="cm">
+<div class="sw-hero rv"><img src="saint-walnut/logo-horizontal.png" alt="Saint Walnut logo: a koala with a gold halo hugging a walnut, beside the words Saint Walnut, Australian honey"></div>
+<figure class="rv"><div class="ph zm" data-cap="Instagram profile and six-post launch grid"><img src="saint-walnut/instagram-profile.jpg" alt="Saint Walnut Instagram profile mockup showing the six-post launch grid" loading="lazy"></div><figcaption>Instagram profile and launch grid</figcaption></figure>
+</div>
+</div>
+<div class="strip-h rv"><h3>Launch posts &amp; process carousel</h3><div class="strip-ctl"><button type="button" data-dir="-1" data-for="swstrip" aria-label="Scroll left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-dir="1" data-for="swstrip" aria-label="Scroll right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+<div class="strip" id="swstrip">
+<figure><div class="ph zm" data-cap="Product launch"><img src="saint-walnut/post2-product.jpg" alt="Product launch post: Introducing Saint Walnut Original" loading="lazy"></div><figcaption>Product launch</figcaption></figure>
+<figure><div class="ph zm" data-cap="Brand voice (Reel)"><img src="saint-walnut/post3-halo.jpg" alt="Brand voice post: Crunchy. Golden. A little bit holy." loading="lazy"></div><figcaption>Brand voice (Reel)</figcaption></figure>
+<figure><div class="ph zm" data-cap="Packaging range"><img src="saint-walnut/post5-pattern.jpg" alt="Packaging range post: pouch, jar and gift box on yellow" loading="lazy"></div><figcaption>Packaging range</figcaption></figure>
+<figure><div class="ph zm" data-cap="Logo reveal (Reel)"><img src="saint-walnut/post1-meet.jpg" alt="Logo reveal post: Meet our little saint" loading="lazy"></div><figcaption>Logo reveal (Reel)</figcaption></figure>
+<figure><div class="ph zm" data-cap="How-to carousel"><img src="saint-walnut/post6-enjoy.jpg" alt="Carousel cover: 3 ways to enjoy" loading="lazy"></div><figcaption>How-to carousel</figcaption></figure>
+<figure><div class="ph zm" data-cap="Process carousel: cover"><img src="saint-walnut/carousel-01.jpg" alt="Carousel cover: I designed a brand for a honeyed-walnut startup" loading="lazy"></div><figcaption>Process: cover</figcaption></figure>
+<figure><div class="ph zm" data-cap="Process carousel: from sketch to logo"><img src="saint-walnut/carousel-04.jpg" alt="From sketch to logo" loading="lazy"></div><figcaption>From sketch to logo</figcaption></figure>
+<figure><div class="ph zm" data-cap="Process carousel: logo directions"><img src="saint-walnut/carousel-05.jpg" alt="Three logo directions" loading="lazy"></div><figcaption>Logo directions</figcaption></figure>
+<figure><div class="ph zm" data-cap="Process carousel: the mark explained"><img src="saint-walnut/carousel-06.jpg" alt="The mark explained: halo, koala, walnut" loading="lazy"></div><figcaption>The mark explained</figcaption></figure>
+<figure><div class="ph zm" data-cap="Process carousel: logo system"><img src="saint-walnut/carousel-07.jpg" alt="Logo system: stacked, horizontal, icon and one-colour" loading="lazy"></div><figcaption>Logo system</figcaption></figure>
+<figure><div class="ph zm" data-cap="Process carousel: brand colours"><img src="saint-walnut/carousel-08.jpg" alt="Brand colours with hex codes" loading="lazy"></div><figcaption>Brand colours</figcaption></figure>
+<figure><div class="ph zm" data-cap="Process carousel: packaging"><img src="saint-walnut/carousel-10.jpg" alt="Packaging: pouch, jar and gift box" loading="lazy"></div><figcaption>Packaging</figcaption></figure>
+<figure><div class="ph zm" data-cap="Process carousel: brand quick guide"><img src="saint-walnut/carousel-14.jpg" alt="Brand quick guide" loading="lazy"></div><figcaption>Brand quick guide</figcaption></figure>
+</div>
+</div></section>
+
+<!-- 02 AeroPress -->
+<section class="case" id="aeropress"><div class="wrap">
+<div class="ch rv"><span class="n">02</span><h2>AeroPress <em class="s">Championship</em></h2><div class="tags"><span class="tag">Client commission</span><span class="tag">Illustration</span><span class="tag">Print</span></div></div>
+<div class="cb">
+<div class="ct rv">
+<img src="assets/a01-d4ec4da9.png" alt="Patio Coffee Roasters" style="height:38px;width:auto;margin-bottom:22px">
+<p class="big">Patio Coffee Roasters commissioned me to design the poster for the 2026 Australian National AeroPress Championship, hosted in South Australia.</p>
+<p>Major coffee events usually happen in Melbourne or Sydney, so I wanted the poster to make an Adelaide event feel fun and exciting. The illustration is deliberately stylised and chunky, and full of South Australian touches: the Adelaide Oval awning arches over the top, the Rundle Mall pigs and a pigeon join the scene, and the V60 wears a determined expression, ready to compete.</p>
+<dl><dt>Client</dt><dd>Patio Coffee Roasters (paid commission)</dd><dt>Event</dt><dd>16 May 2026, Adelaide</dd><dt>Used in</dt><dd>Print, Instagram and competitor packs</dd><dt>Tools</dt><dd>Procreate, Adobe Illustrator</dd></dl>
+</div>
+<div class="cm">
+<div class="cmp rv" id="cmp">
+<img src="assets/a03-b296aa08.jpg" alt="Early pencil sketch of the poster">
+<img class="top" src="assets/a04-5eafa5e8.jpg" alt="The final poster">
+<span class="lab l1">Final</span><span class="lab l2">Sketch</span>
+<div class="bar" aria-hidden="true"></div>
+<div class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare the final poster with the early sketch">
+</div>
+<p class="kick" style="margin-top:-4px">Drag to compare the early sketch with the final poster.</p>
+<div class="two">
+<figure class="rv"><div class="ph zm" data-cap="The printed poster, handed out at the event"><img src="assets/a02-6a5b816a.jpg" alt="Cynthia holding the printed poster at the event" loading="lazy"></div><figcaption>The printed poster at the event</figcaption></figure>
+<figure class="rv"><div class="ph zm" data-cap="Printed as a card in the competitors' coffee packs"><img src="assets/a05-f677a509.jpg" alt="The poster printed as a card inside the competitor coffee box" loading="lazy"></div><figcaption>Card in the competitor packs</figcaption></figure>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- 03 Seaford -->
+<section class="case" id="seaford"><div class="wrap">
+<div class="ch rv"><span class="n">03</span><h2>Seaford Physio <em class="s">&amp; Pilates</em></h2><div class="tags"><span class="tag">Web design</span><span class="tag">Copy</span><span class="tag">SEO</span></div></div>
+<div class="cb">
+<div class="ct rv">
+<p class="big">A redesign of the website for a physiotherapy and Pilates clinic in Seaford Meadows, South Australia.</p>
+<p>I reworked the page layout, site structure and copy, and created a visual identity from the clinic's brand colours, modern typography and imagery, applying SEO best practices throughout.</p>
+<dl><dt>Scope</dt><dd>Layout, structure, copy, visual identity, SEO</dd><dt>Includes</dt><dd>Services, conditions, team, outcomes, online booking</dd><dt>Tools</dt><dd>WordPress, Figma</dd></dl>
+<a class="lk" href="https://www.seafordphysio.com.au/" target="_blank" rel="noopener noreferrer">Visit the live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+</div>
+<div class="cm">
+<figure class="rv"><div class="bw"><div class="bar"><i></i><i></i><i></i><span>seafordphysio.com.au</span></div><div class="view"><img src="assets/a00-320909ae.jpg" alt="The full Seaford Physio and Pilates homepage, scrolling from the hero to the footer"></div></div><figcaption>Homepage, desktop. Scrolls through the whole page; hover to pause.</figcaption></figure>
+<figure class="rv"><div class="ph zm" data-cap="AI company landing page, desktop and mobile (concept)"><img src="assets/a16-6fd8fcf2.jpg" alt="Landing page for an AI company shown on desktop and mobile" loading="lazy"></div><figcaption>Also: AI company landing page, desktop and mobile</figcaption></figure>
+</div>
+</div>
+</div></section>
+
+<!-- 04 Ordi -->
+<section class="case" id="ordi"><div class="wrap">
+<div class="ch rv"><span class="n">04</span><h2>Ordi</h2><div class="tags"><span class="tag">Mascot design</span><span class="tag">UI/UX</span></div></div>
+<div class="cb">
+<div class="ct rv">
+<p class="big">Mascots and key screens for Ordi, an AI-powered sales platform for restaurants and cafés.</p>
+<p>A friendly banker character carries the brand's warmth, and a customer-service character guides people through login and feedback, set in Ordi's purple gradient.</p>
+<dl><dt>Scope</dt><dd>Two mascot characters, login page, thank-you screen</dd><dt>Tools</dt><dd>Figma, Blender</dd></dl>
+</div>
+<div class="cm">
+<figure class="rv"><div class="ph zm" data-cap="Ordi login page"><img src="assets/a12-1ccd3558.jpg" alt="Ordi login page with a customer-service mascot above sign-in options" loading="lazy"></div><figcaption>Login page</figcaption></figure>
+<div class="two">
+<figure class="rv"><div class="ph zm" data-cap="Ordi banker mascot"><img src="assets/a11-fbee0b17.jpg" alt="Ordi banker mascot holding gold coins and a briefcase" loading="lazy"></div><figcaption>Banker mascot</figcaption></figure>
+<figure class="rv"><div class="ph zm" data-cap="Ordi thank-you screen"><img src="assets/a10-9b573350.jpg" alt="Ordi thank-you screen with a smiling customer-service character" loading="lazy"></div><figcaption>Thank-you screen</figcaption></figure>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- 05 Motion -->
+<section class="case dark" id="motion"><div class="wrap">
+<div class="ch rv"><span class="n">05</span><h2>Typography <em class="s">in motion</em></h2><div class="tags"><span class="tag">Kinetic type</span><span class="tag">Cavalry</span></div></div>
+<p class="rv" style="max-width:56ch;margin:0 0 32px;color:#cfcbc3">Letters that stretch, squash and stack. Looping type animations for brand wordmarks and posters.</p>
+<div class="reels">
+<figure class="rv"><div class="ph zm" data-cap="Ordi poster typography animation"><video src="assets/a22-066f2d2c.mp4" poster="assets/a31-1cd33215.jpg" muted loop playsinline preload="metadata" aria-label="Ordi poster typography animation"></video></div><figcaption>Ordi poster</figcaption></figure>
+<figure class="rv"><div class="ph zm" data-cap="Ordi wordmark animation"><video src="assets/a21-17750591.mp4" poster="assets/a32-2c5ddefc.jpg" muted loop playsinline preload="metadata" aria-label="Ordi wordmark animation"></video></div><figcaption>Ordi wordmark</figcaption></figure>
+<figure class="rv"><div class="ph zm" data-cap="Tulip text animation"><video src="assets/a23-534f8191.mp4" poster="assets/a33-0c1702fe.jpg" muted loop playsinline preload="metadata" aria-label="Tulip typography animation"></video></div><figcaption>Tulip</figcaption></figure>
+</div>
+</div></section>
+
+<!-- 06 Tulip -->
+<section class="case" id="tulip"><div class="wrap">
+<div class="ch rv"><span class="n">06</span><h2>Tulip <em class="s">Coffee Academy</em></h2><div class="tags"><span class="tag">Content</span><span class="tag">Filming</span><span class="tag">Copywriting</span></div></div>
+<div class="cb">
+<div class="ct rv">
+<p class="big">Content for a specialty coffee YouTube channel. My main role was filming, alongside planning and scripting interviews and educational videos with baristas, roasters and coffee experts.</p>
+<p>Before that, as a copywriter in Hong Kong, I wrote ad copy and event content for luxury and lifestyle brands. SEO-optimised blog content lifted engagement by 25%, and ad visuals made with designers achieved a 20% increase in click-through rate.</p>
+<dl><dt>Content</dt><dd>Planning, scripting, copywriting, SEO</dd><dt>Video</dt><dd>Filming (main role), shoot planning</dd><dt>Tools</dt><dd>Canva, Figma, Adobe Illustrator</dd></dl>
+<a class="lk" href="https://www.youtube.com/@TulipCoffee" target="_blank" rel="noopener noreferrer">Watch on YouTube <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+</div>
+<div class="cm"><figure class="rv"><div class="ph zm" data-cap="Tulip Coffee Academy on YouTube"><img src="assets/a06-8d807521.jpg" alt="Tulip Coffee Academy YouTube channel" loading="lazy"></div><figcaption>Tulip Coffee Academy, YouTube</figcaption></figure></div>
+</div>
+</div></section>
+
+<!-- 07 3D -->
+<section class="case" id="threed"><div class="wrap">
+<div class="ch rv"><span class="n">07</span><h2>3D <em class="s">&amp; characters</em></h2><div class="tags"><span class="tag">Blender</span><span class="tag">Substance Painter</span></div></div>
+<p class="rv" style="max-width:56ch;margin:0 0 32px;color:var(--mute)">Characters, product visuals and small animated scenes. Videos play as you scroll past; click anything to see it larger.</p>
+<div class="g3" id="g3"></div>
+</div></section>
+
+<!-- About -->
+<section id="about"><div class="wrap ab">
+<div class="rv"><div class="portrait"><img src="assets/a09-6ad73211.jpg" alt="Portrait of Cynthia Chung" loading="lazy"></div></div>
+<div class="rv">
+<h2 style="margin-bottom:24px">About</h2>
+<p class="big">I'm a multimedia designer who writes the copy, plans the structure and makes the visuals. Journalism and copywriting taught me to start with the message; design is how I make people stop and read it.</p>
+<h3>What I do</h3>
+<ul class="chips"><li>Brand identity</li><li>Illustration</li><li>Poster &amp; print</li><li>Web design</li><li>UI/UX</li><li>Typography animation</li><li>Social content</li><li>Copywriting &amp; SEO</li><li>Filming &amp; video</li><li>Character design</li><li>3D modelling</li></ul>
+<h3>Tools</h3>
+<ul class="chips"><li>Figma</li><li>Adobe Illustrator</li><li>Procreate</li><li>Cavalry</li><li>Canva</li><li>WordPress</li><li>Webflow</li><li>Blender</li><li>Substance Painter</li><li>Unity</li></ul>
+<a class="btn ghost" href="cynthia-chung-cv.pdf" target="_blank" rel="noopener">Download résumé <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+</div>
+</div></section>
+
+<!-- Contact -->
+<section id="contact" class="ct2"><div class="wrap">
+<p class="kick rv">Have a project, a role or a question?</p>
+<a class="mail rv" href="mailto:cynthiachungyan133@gmail.com">Let's <em>talk.</em></a>
+<div class="crow rv">
+<a class="btn" href="mailto:cynthiachungyan133@gmail.com">cynthiachungyan133@gmail.com</a>
+<button class="btn ghost" type="button" id="copy">Copy email</button>
+<a class="btn ghost" href="https://www.linkedin.com/in/cynthia-chung-6b7b1761/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<span class="toast" id="toast" role="status" aria-live="polite"></span>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Cynthia Chung · Adelaide, South Australia</span><a href="#top">Back to top ↑</a></div></footer>
+
+<dialog id="lb" aria-label="Image viewer"><button class="x" type="button" id="lbx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="lbm"></div><p class="cap" id="lbc"></p></dialog>
+
+<script>
+(()=>{
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine=matchMedia("(hover: hover) and (pointer: fine)").matches;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* clock */
+const clk=$("#clk");
+const tick=()=>{clk.textContent=new Intl.DateTimeFormat("en-AU",{hour:"numeric",minute:"2-digit",timeZone:"Australia/Adelaide"}).format(new Date())};
+tick();setInterval(tick,30000);
+
+/* header + progress */
+const hd=$("#hd"),pg=$("#prog");
+const onS=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;hd.classList.toggle("sc",y>8);pg.style.transform=`scaleX(${h>0?y/h:0})`};
+addEventListener("scroll",onS,{passive:true});onS();
+
+/* rotating word */
+const words=["brands","posters","websites","motion","characters"];let wi=0;const rot=$("#rot");
+if(!calm)setInterval(()=>{wi=(wi+1)%words.length;rot.animate([{opacity:1,transform:"translateY(0)"},{opacity:0,transform:"translateY(-.35em)"}],{duration:220,easing:"ease-in"}).onfinish=()=>{rot.textContent=words[wi];rot.animate([{opacity:0,transform:"translateY(.35em)"},{opacity:1,transform:"translateY(0)"}],{duration:320,easing:"cubic-bezier(.2,.8,.2,1)"})}},2400);
+
+/* marquee: duplicate content for a seamless loop */
+const mq=$("#mq");mq.innerHTML+=mq.innerHTML;
+
+/* draggable stickers */
+const play=$("#play");let z=10;
+$$(".stk").forEach(el=>{
+  const r=+el.dataset.r||0;let x=0,y=0,sx=0,sy=0,id=null;
+  const set=(rr)=>el.style.transform=`translate(${x}px,${y}px) rotate(${rr}deg)`;
+  set(r);
+  el.addEventListener("pointerdown",e=>{id=e.pointerId;el.setPointerCapture(id);sx=e.clientX-x;sy=e.clientY-y;el.classList.add("drag");el.style.zIndex=++z;set(0)});
+  el.addEventListener("pointermove",e=>{if(e.pointerId!==id)return;
+    const pr=play.getBoundingClientRect(),er=el.getBoundingClientRect();
+    let nx=e.clientX-sx,ny=e.clientY-sy;
+    const bx=er.left-x,by=er.top-y;
+    nx=Math.min(Math.max(nx,pr.left-bx-er.width*.4),pr.right-bx-er.width*.6);
+    ny=Math.min(Math.max(ny,pr.top-by-er.height*.4),pr.bottom-by-er.height*.6);
+    x=nx;y=ny;set(0)});
+  const up=e=>{if(e.pointerId!==id)return;id=null;el.classList.remove("drag");set(r+(Math.random()*6-3))};
+  el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
+});
+
+/* work index hover preview */
+const pvw=$("#pvw"),pvi=$("#pvwi");
+if(fine){let tx=0,ty=0,cx=0,cy=0,raf=0;
+  const loop=()=>{cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;pvw.style.translate=`${cx+24}px ${cy-160}px`;raf=requestAnimationFrame(loop)};
+  $$("#idx a").forEach(a=>{
+    a.addEventListener("mouseenter",e=>{pvi.src=a.dataset.img;tx=cx=e.clientX;ty=cy=e.clientY;pvw.classList.add("on");if(!raf)raf=requestAnimationFrame(loop)});
+    a.addEventListener("mousemove",e=>{tx=e.clientX;ty=e.clientY});
+    a.addEventListener("mouseleave",()=>{pvw.classList.remove("on");cancelAnimationFrame(raf);raf=0});
+  });}
+
+/* drag-to-scroll strip + arrow buttons */
+$$(".strip").forEach(s=>{let down=false,sx=0,sl=0,moved=0;
+  s.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;down=true;moved=0;sx=e.clientX;sl=s.scrollLeft;s.classList.add("drag")});
+  addEventListener("pointermove",e=>{if(!down)return;const d=e.clientX-sx;moved=Math.max(moved,Math.abs(d));s.scrollLeft=sl-d});
+  addEventListener("pointerup",()=>{if(!down)return;down=false;s.classList.remove("drag")});
+  s.addEventListener("click",e=>{if(moved>6){e.stopPropagation();e.preventDefault()}},true);
+});
+$$(".strip-ctl button").forEach(b=>b.addEventListener("click",()=>{const s=document.getElementById(b.dataset.for);s.scrollBy({left:+b.dataset.dir*s.clientWidth*.8,behavior:calm?"auto":"smooth"})}));
+
+/* compare slider */
+const cmp=$("#cmp"),rng=cmp.querySelector("input");
+const setP=v=>cmp.style.setProperty("--p",v+"%");
+rng.addEventListener("input",()=>setP(rng.value));
+if(!calm){let done=false;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!done){done=true;let t=0;const a=()=>{t+=.02;const v=50+Math.sin(t*3)*30*(1-t);setP(v);rng.value=v;if(t<1)requestAnimationFrame(a);else{setP(50);rng.value=50}};requestAnimationFrame(a)}}),{threshold:.5}).observe(cmp)}
+
+/* 3D grid */
+const G=[["v","assets/a30-5e605b1f.mp4","assets/a15-a682f3e8.jpg","Apple Watch Ultra 2 animation"],["i","assets/a14-cf9415b6.jpg","","Product visualisation"],["v","assets/a26-2af60cb6.mp4","assets/a13-22bb483a.jpg","Café animation"],["i","assets/a19-ab571f23.jpg","","Food and character renders"],["v","assets/a28-e98fac82.mp4","assets/a17-785ed82a.jpg","Cube bear"],["i","assets/a18-0398f8ab.jpg","","Plush dog picnic"],["v","assets/a25-6644f1d9.mp4","assets/a35-2723ec90.jpg","Sporty bunny"],["v","assets/a27-4b60a216.mp4","assets/a36-bd0a7349.jpg","Corgi clouds"],["i","assets/a20-706258a4.jpg","","Toast bear"],["v","assets/a29-b9f3cb2f.mp4","assets/a34-405cf405.jpg","Tray animation"],["v","assets/a24-92ac6587.mp4","assets/a37-eff38227.jpg","Walking through the day"]];
+$("#g3").innerHTML=G.map(g=>`<figure class="rv"><div class="ph zm" data-cap="${g[3]}">${g[0]==="v"?`<video src="${g[1]}" poster="${g[2]}" muted loop playsinline preload="none" aria-label="${g[3]}"></video>`:`<img src="${g[1]}" alt="${g[3]}" loading="lazy">`}</div><figcaption>${g[3]}</figcaption></figure>`).join("");
+
+/* videos play only while visible */
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!calm){v.preload="auto";const p=v.play();if(p)p.catch(()=>{})}else v.pause()}),{threshold:.25});
+$$("video").forEach(v=>{v.muted=true;vio.observe(v)});
+
+/* reveal on scroll */
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rio.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+$$(".rv").forEach(el=>rio.observe(el));
+
+/* lightbox */
+const lb=$("#lb"),lbm=$("#lbm"),lbc=$("#lbc");
+document.addEventListener("click",e=>{const z=e.target.closest(".zm");if(!z)return;
+  const m=z.querySelector("img,video");if(!m)return;
+  lbm.innerHTML="";const c=m.cloneNode();
+  if(c.tagName==="VIDEO"){c.controls=true;c.autoplay=true;c.muted=true;c.loop=true;c.removeAttribute("preload")}else{c.removeAttribute("loading")}
+  lbm.appendChild(c);lbc.textContent=z.dataset.cap||m.alt||"";lb.showModal()});
+$("#lbx").onclick=()=>lb.close();
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+lb.addEventListener("close",()=>{lbm.innerHTML=""});
+
+/* copy email */
+$("#copy").onclick=async()=>{const t=$("#toast");try{await navigator.clipboard.writeText("cynthiachungyan133@gmail.com");t.textContent="Copied to clipboard"}catch{t.textContent="cynthiachungyan133@gmail.com"}t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)};
+})();
+</script>
+</body>
+</html>
